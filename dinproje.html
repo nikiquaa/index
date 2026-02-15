@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Saygı & Sevgi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Poppins,sans-serif;
+    background:linear-gradient(120deg,#667eea,#764ba2);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* giriş */
+#intro{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(120deg,#000428,#004e92);
+    z-index:9999;
+    transition:1s;
+}
+#intro h1{
+    font-family:Orbitron,sans-serif;
+    font-size:4rem;
+    letter-spacing:5px;
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px #fff}
+    to{text-shadow:0 0 30px #00e0ff}
+}
+#intro button{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    font-size:1.1rem;
+    cursor:pointer;
+    background:#00e0ff;
+    color:black;
+    transition:.3s;
+}
+#intro button:hover{transform:scale(1.1)}
+
+header{
+    text-align:center;
+    padding:50px 20px;
+}
+section{
+    padding:40px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+.card:hover{transform:scale(1.05)}
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+.popup.active{opacity:1;pointer-events:auto}
+.popup-box{
+    background:white;
+    color:#222;
+    padding:30px;
+    border-radius:20px;
+    max-width:400px;
+    width:90%;
+}
+.close{float:right;cursor:pointer}
+
+/* flip */
+.info-card{perspective:1000px}
+.info-inner{transition:.8s;transform-style:preserve-3d;height:180px}
+.info-card.active .info-inner{transform:rotateY(180deg)}
+.info-front,.info-back{
+    position:absolute;
+    inset:0;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backface-visibility:hidden;
+    padding:20px;
+    text-align:center;
+}
+.info-front{background:rgba(255,255,255,.2)}
+.info-back{background:white;color:#333;transform:rotateY(180deg)}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>SAYGI & SEVGİ</h1>
+    <button onclick="start()">Devam Et</button>
+</div>
+
+<header id="main">
+<h1>Saygı & Sevgi</h1>
+<p>İnsan ilişkilerinde doğru davranış rehberi</p>
+</header>
+
+<section>
+<h2>Durumlar</h2>
+<div class="grid">
+<div class="card" onclick="openPopup('Arkadaşını dinlerken','✔️ Sözünü kesme<br>✔️ Göz teması','❌ Telefonla ilgilenmek')">Arkadaşını dinlerken</div>
+<div class="card" onclick="openPopup('Tartışma sırasında','✔️ Sakin kal<br>✔️ Empati kur','❌ Bağırmak')">Tartışma sırasında</div>
+<div class="card" onclick="openPopup('Eleştiri yaparken','✔️ Kibar ol','❌ Aşağılamak')">Eleştiri yaparken</div>
+<div class="card" onclick="openPopup('Yeni biriyle tanışırken','✔️ Gülümse','❌ Soğuk davranmak')">Yeni biriyle tanışırken</div>
+<div class="card" onclick="openPopup('Öğretmenle konuşurken','✔️ Saygılı hitap','❌ Lakayt olmak')">Öğretmenle konuşurken</div>
+<div class="card" onclick="openPopup('Online ortamda','✔️ Nazik ol','❌ Hakaret')">Online ortamda</div>
+<div class="card" onclick="openPopup('Grup çalışmasında','✔️ Fikir dinle','❌ Yok saymak')">Grup çalışmasında</div>
+<div class="card" onclick="openPopup('Birine yardım ederken','✔️ Gönüllü ol','❌ Zorla yapmak')">Birine yardım ederken</div>
+</div>
+</section>
+
+<section>
+<h2>Bilgi Alanı</h2>
+<div class="grid">
+<div class="info-card" onclick="this.classList.toggle('active')"><div class="info-inner"><div class="info-front">Saygı</div><div class="info-back">Karşındakinin sınırlarına değer vermektir.</div></div></div>
+<div class="info-card" onclick="this.classList.toggle('active')"><div class="info-inner"><div class="info-front">Sevgi</div><div class="info-back">Anlayış ve bağ kurmaktır.</div></div></div>
+<div class="info-card" onclick="this.classList.toggle('active')"><div class="info-inner"><div class="info-front">Toplum</div><div class="info-back">Huzur ve güven sağlar.</div></div></div>
+</div>
+</section>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<span class="close" onclick="closePopup()">✖</span>
+<h3 id="pTitle"></h3>
+<p><b>Yapılması Gerekenler</b><br><span id="do"></span></p>
+<p><b>Yapılmaması Gerekenler</b><br><span id="dont"></span></p>
+</div>
+</div>
+
+<script>
+function start(){
+    const intro = document.getElementById("intro");
+    intro.style.opacity="0";
+    setTimeout(()=>{
+        intro.style.display="none";
+        document.getElementById("main").scrollIntoView({behavior:"smooth"});
+    },1000);
+}
+function openPopup(t, d, nd){
+    document.getElementById("pTitle").innerHTML = t;
+    document.getElementById("do").innerHTML = d;
+    document.getElementById("dont").innerHTML = nd;
+    document.getElementById("popup").classList.add("active");
+}
+function closePopup(){popup.classList.remove("active")}
+</script>
+
+</body>
+</html>
+
+
+
